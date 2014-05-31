@@ -16,7 +16,8 @@ There are two flows for how data moves between the mobile app and the website.
 4. The app will upload all media types and get ID's for them from the HTTP POST response json
 5. The app will upload the response payload with the media id's within it
 
-- or -
+ -- or --
+
 1. The user will generate a post to set to the website.
 <see 4 and 5 above>
 
