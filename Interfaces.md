@@ -8,6 +8,20 @@ There are two flows for how data moves between the mobile app and the website.
 1. Question(s) are sent via the website to mobile app users to inquire about a specific topic (such as 'do you use public transportation to get to work each day?').  App users are presented with the question(s) and can choose to respond to them via radio button, and/or including a media response (text, audio, video, picture) to the question.
 2. Mobile app users send feedback about a topic to the website without prompt.  Media (text, audio, video, picture) is sent to the website without any prompt.
 
+**Flow**
+
+1. The app will poll for a question
+2. If there is a question, it will show a notification so the user can answer it
+3. The user will respond to the question and include media
+4. The app will upload all media types and get ID's for them from the HTTP POST response json
+5. The app will upload the response payload with the media id's within it
+
+- or -
+1. The user will generate a post to set to the website.
+<see 4 and 5 above>
+
+**Interfaces**
+
 The mobile app will poll (once a day or less) the website for available questions to present to the user.  Here is what the response from that polling will look like:
 
     {
