@@ -52,9 +52,39 @@ The mobile app will poll (once a day or less) the website for available question
         
     }
 
-Once the mobile app has received this information, it can send a response back to the website.  Note that the interface from the mobile app to the website is identical for both flow 1 and flow 2.  Here is what a response looks like:
+Once the mobile app has received this information, it can send a response back to the website.  Note that the interface from the mobile app to the website is identical for both flow 1 and flow 2.  Since three of the four media types that can be posted are not text, but binary blobs, they will have their own API.  Media files will be pushed to the web with a simple HTTP POST.
+
+Here are the fields that need to exist for the HTTP POST (ref [here](http://www.w3schools.com/tags/att_input_type.asp)):
+
+    Unique App ID
+        name: unique_app_id
+        type: text
+
+    Media Payload
+        name: media_payload
+        type: file
+
+Example HTML:
+
+    <form action="media_upload.json">
+        <input type="text" name="unique_app_id">
+        <input type="file" name="media_payload">
+        <input type="submit" value="submit">
+    </form> 
+
+Here is what that upload API response looks like:
 
     {
+        "success": true,
+        "media_type": "video",
+        "media_id": "0011223344556677",
+        "upload_utc_date_time": "2014-05-13 18:22:07",
+    }
+
+Here is what a users response looks like to a question:
+
+    {
+        "unique_app_id": "0102030405060708",
         "response_to_question": true,
         "question_id": "0123456789ABCDEF",
         "question_answer": {
@@ -76,6 +106,33 @@ Once the mobile app has received this information, it can send a response back t
             },
             "image": {
                 "image_id": "98765F4E3D2C1B0A"
+            }
+        }
+    }
+
+If this was not a response to a question, it may look like this:
+
+    {
+        "unique_app_id": "0102030405060708",
+        "response_to_question": false,
+        "question_id": "",
+        "question_answer": {
+            
+        }
+        "post_utc_date_time": "2014-05-13 18:22:07",
+        "post_language_code": 1,
+        "media": {
+            "text": {
+                "text_value": "Abandoned, decrepit building at 1234 Rose St."
+            },
+            "video": {
+                "media_id": ""
+            },
+            "audio": {
+                "media_id": ""
+            },
+            "image": {
+                "media_id": "AABBCCDDEEFF0123"
             }
         }
     }
