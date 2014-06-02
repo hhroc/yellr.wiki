@@ -116,8 +116,6 @@ Breakdown of fields:
         description: optional geo fence to apply for the question.  If the app is not within the fence
                      then the question will not be shown.
 
-    
-
     question_texts
         type: array
         description: array of dictionaries holding question text.
