@@ -29,34 +29,63 @@ The mobile app will poll (once a day or less) the website for available question
         "question_available": true,
         "question_id": "0123456789ABCDEF",
         "question_utc_date_time": "2014-05-13 11:43:78",
+        "geofense": {
+            "topleft": {
+                "lat": 43.205825,
+                "lng": -77.676785
+            },
+            "bottomright": {
+                "lat": 43.112161,
+                "lng": -77.512677
+            },
+
+        },
         "question_texts": [
             {
                 "question_language_id": 1,
-                "question_text": "Do you use public transportation to get to work each day?"
+                "question_text": "Do you use public transportation to get to work each day?",
+                "answer_values": [
+                    {
+                        "answer_text": "Yes",
+                        "answer_value": "Yes",
+                        "answer_meta": {}
+                    },
+                    {
+                        "answer_text": "No",
+                        "answer_value": "No",
+                        "answer_meta": {}
+                    },
+                    {
+                        "answer_text": "Not every day, but sometimes",
+                        "answer_value": "Not every day",
+                        "answer_meta": {}
+                    }
+                ]
             },
             {
                 "question_language_id": 2,
-                "question_text": "¿Utiliza el transporte público para ir a trabajar todos los días?"
+                "question_text": "¿Utiliza el transporte público para ir a trabajar todos los días?",
+                "answer_values": [
+                    {
+                        "answer_text": "Sí",
+                        "answer_value": "Sí",
+                        "answer_meta": {}
+                    },
+                    {
+                        "answer_text": "No",
+                        "answer_value": "No",
+                        "answer_meta": {}
+                    },
+                    {
+                        "answer_text": "No todos los días, pero a veces.",
+                        "answer_value": "No todos los días.",
+                        "answer_meta": {}
+                    }
+                ]
             }
         ],
         "question_type": 0,
-        "answer_values": [
-            {
-                "answer_text": "Yes",
-                "answer_value": "Yes",
-                "answer_meta": {}
-            },
-            {
-                "answer_text": "No",
-                "answer_value": "No",
-                "answer_meta": {}
-            },
-            {
-                "answer_text": "Not every day, but sometimes",
-                "answer_value": "Not every day",
-                "answer_meta": {}
-            },
-        ],
+        
         "allowed_media": [
             "text",
             "video",
@@ -81,6 +110,13 @@ Breakdown of fields:
         type: UTC time
         format: YYYY-MM-DD HH:MM:SS
         description: date/time of the posted question.
+
+    geofense
+        type: dictionary
+        description: optional geo fence to apply for the question.  If the app is not within the fence
+                     then the question will not be shown.
+
+    
 
     question_texts
         type: array
@@ -175,6 +211,11 @@ Here is what a users response looks like to a question:
 
     {
         "unique_app_id": "0102030405060708",
+        "source": 0,
+        "location": {
+            "lat": 43.1656,
+            "lng": -77.6114
+        }
         "response_to_question": true,
         "question_id": "0123456789ABCDEF",
         "question_answer": {
@@ -204,6 +245,11 @@ If this was not a response to a question, it may look like this:
 
     {
         "unique_app_id": "0102030405060708",
+        "source": 1,
+        "location": {
+            "lat": 0,
+            "lng": 0
+        }
         "response_to_question": false,
         "question_id": "",
         "question_answer": {
@@ -229,10 +275,33 @@ If this was not a response to a question, it may look like this:
 
 
     unique_app_id
+        type: string
+        description: this is the unique id of the device the app is installed on.  In the event
+                     that this is a post from the website, a 5 letter code will be generated
+
+    source
+        type: int
+        description: the source of the post (either from the mobile app or the website).  mobile app
+                     is a value of 0 and the website is a value of 1.
+
+    location
+        type: dictionary
+        description: dictionary holding information about the location of the post.
+
+    lat
+        type: double
+        description: latitude value of the app when posting.  if from the website, a value of zero 
+                     should be used.
+
+    lng
+        type: double
+        description: longitude value of the app when posting.  if from the website, a value of zero
+                     should be used.
 
     response_to_question
     
     question_id
+
     question_answer
     
     answer_text
