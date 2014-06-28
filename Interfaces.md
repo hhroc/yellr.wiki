@@ -111,7 +111,7 @@ Breakdown of fields:
         format: YYYY-MM-DD HH:MM:SS
         description: date/time of the posted question.
 
-    geofense
+    geofence
         type: dictionary
         description: optional geo fence to apply for the question.  If the app is not within the fence
                      then the question will not be shown.
