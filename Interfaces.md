@@ -18,7 +18,7 @@ There are two flows for how data moves between the mobile app and the website.
 
  -- or --
 
-1. The user will generate a post to set to the website.
+1. The user will generate a post to send to the website.
 <see 4 and 5 above>
 
 **Interfaces**
@@ -29,7 +29,7 @@ The mobile app will poll (once a day or less) the website for available question
         "question_available": true,
         "question_id": "0123456789ABCDEF",
         "question_utc_date_time": "2014-05-13 11:43:78",
-        "geofense": {
+        "geofence": {
             "topleft": {
                 "lat": 43.205825,
                 "lng": -77.676785
