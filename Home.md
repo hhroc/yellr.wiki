@@ -7,3 +7,6 @@
 ####Docs####
 
 [Interface Documentation](https://github.com/hhroc/yellr/wiki/Interfaces)
+
+[Database Design/Documentation](https://github.com/hhroc/yellr/wiki/database-design)
+
