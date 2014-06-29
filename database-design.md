@@ -1,21 +1,21 @@
 Here are the different parts of the database:
 
-Assignment
-    can be pushed by Moderators/Subscribers
+    Assignment
+        can be pushed by Moderators/Subscribers
 
-Post
-    May be associated with an Assignemnt, or not
-    will have at least one media element
+    Post
+        May be associated with an Assignemnt, or not
+        will have at least one media element
 
-Media
-    Audio
-    Video
-    Picture
-    Text
+    Media
+        Audio
+        Video
+        Picture
+        Text
 
-users
-    name
-    id
+    users
+        name
+        id
 
 Here are example responses/translations:    
 
