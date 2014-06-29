@@ -30,16 +30,16 @@ ASSIGNMENT RESPONSE
                 'languagecode': 'en',
                 questiontext : ''
                 questiontype : ''
-                answere0 : '',
-                answere1 : '',
-                answere2 : '',
-                answere3 : '',
-                answere4 : '',
-                answere5 : '',
-                answere6 : '',
-                answere7 : '',
-                answere8 : '',
-                answere9 : '',
+                answer0 : '',
+                answer1 : '',
+                answer2 : '',
+                answer3 : '',
+                answer4 : '',
+                answer5 : '',
+                answer6 : '',
+                answer7 : '',
+                answer8 : '',
+                answer9 : '',
             },
             
             - or -
@@ -48,16 +48,16 @@ ASSIGNMENT RESPONSE
                 'languagecode': 'es',
                 questiontext : ''
                 questiontype : ''
-                answere0 : '',
-                answere1 : '',
-                answere2 : '',
-                answere3 : '',
-                answere4 : '',
-                answere5 : '',
-                answere6 : '',
-                answere7 : '',
-                answere8 : '',
-                answere9 : '',
+                answer0 : '',
+                answer1 : '',
+                answer2 : '',
+                answer3 : '',
+                answer4 : '',
+                answer5 : '',
+                answer6 : '',
+                answer7 : '',
+                answer8 : '',
+                answer9 : '',
             },
 
             - etc -
@@ -89,7 +89,7 @@ USER POST
 
     {
         useruuid : '',
-        assingmentid : '',
+        assignmentid : '',
         postdatetime : '',
         languagecode : '',
         lat : '',
@@ -129,16 +129,16 @@ Here is the proposed listing of database tables for the yellr database:
         languageid
         questiontext
         questiontype
-        answere0
-        answere1
-        answere2
-        answere3
-        answere4
-        answere5
-        answere6
-        answere7
-        answere8
-        answere9
+        answer0
+        answer1
+        answer2
+        answer3
+        answer4
+        answer5
+        answer6
+        answer7
+        answer8
+        answer9
         
     posts
         postid
