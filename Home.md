@@ -10,3 +10,4 @@
 
 [Database Design/Documentation](https://github.com/hhroc/yellr/wiki/database-design)
 
+[API Documentation](https://github.com/hhroc/yellr/wiki/API-Documentation)
