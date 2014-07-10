@@ -141,16 +141,15 @@ Field Descriptions:
 ###clientlogs.json###
 
 **NOTE**: This is for debug purposes only, and will be removed in production code.  Calling eventlogs.json will produce a json object will logs of events within the system.  Here is an example response:
-
     [
         {
-            "client_log_id": 1,
+            "event_log_id": 1,
             "user_id": 1,
             "event_type": "http_request",
-            "event_datetime": "2014-07-10 13:33:38.443229",
+            "event_datetime": "2014-07-10 13:39:15.492121",
             "details": {
-                "date_time": "2014-07-10 13:33:38",
-                "media_id": "11d48304-92f8-4379-b998-427cef429e1a",
+                "date_time": "2014-07-10 13:39:15",
+                "media_id": "b94d18c7-b628-4c95-b6eb-6c83c4e360db",
                 "success": true,
                 "media_caption": "",
                 "new_user": true,
@@ -162,29 +161,29 @@ Field Descriptions:
             }
         },
         {
-            "client_log_id": 2,
+            "event_log_id": 2,
             "user_id": 1,
             "event_type": "new_user_created",
-            "event_datetime": "2014-07-10 13:33:38.478867",
+            "event_datetime": "2014-07-10 13:39:15.511134",
             "details": {
                 "method": "uploadmedia.json",
                 "client_id": "19ce6abd-d4c1-4d89-a87c-73a21bd56ab3"
             }
         },
         {
-            "client_log_id": 3,
+            "event_log_id": 3,
             "user_id": 1,
             "event_type": "http_request",
-            "event_datetime": "2014-07-10 13:33:46.518934",
+            "event_datetime": "2014-07-10 13:39:24.132955",
             "details": {
                 "media_objects": [
-                    "11d48304-92f8-4379-b998-427cef429e1a"
+                    "b94d18c7-b628-4c95-b6eb-6c83c4e360db"
                 ],
                 "pos_id": 1,
                 "success": true,
                 "new_user": false,
                 "assignmentid": "19ce6abd-d4c1-4d89-a87c-73a21bd56ab3",
-                "datetime": "2014-07-10 13:33:46",
+                "datetime": "2014-07-10 13:39:24",
                 "url": "publishpost.json",
                 "location": {
                     "lat": 44,
