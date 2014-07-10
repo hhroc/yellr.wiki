@@ -135,12 +135,75 @@ Field Descriptions:
         The supplied id's must be associated with valid mediaobject uploads, and should only come from the
         uploadmedia.json response json dictionary.
 
+----------------------
+
+###getmessages.json###
+
+The getmessages.json route is a GET method, and requires a single paramter: clientid.  An example a request looks like:
+
+
+    getmessages.json?clientid=e7a784c4-bda4-4ccd-9c86-01e9facb47f5
+
+
+An example response looks like:
+
+
+        {
+        "messages": [
+            {
+                "message_datetime": "2014-07-10 15:52:41.388892",
+                "parent_message_id": null,
+                "text": "Congratulations, you are now apart of Yellr!  You can start posting content right away!",
+                "from_organization": null,
+                "from_user_id": null,
+                "to_user_id": 1,
+                "subject": "Welcome to Yellr!"
+            }
+        ],
+        "success": true
+    }
+
+Field Descriptions:
+
+    message_datetime:
+
+        This is the date and time the message was created.
+
+    parent_message_id:
+
+        This holds the parent message id.  If the message is apart of a chain of correspondence, this will be
+        the message the sender is responding to.  If the field is null, then it is an original, and the first
+        of a correspondence chain.
+
+    text:
+
+        This is the body text of the message.
+
+    from_organization:
+
+        The display organization that the message is from.  If this field is null it is a system message.
+
+    from_user_id:
+
+        This is the ID of the user that sent the message.  If it is null then it is a system message.
+
+    to_user_id:
+
+        This is the ID of the client user.
+
+    subject:
+
+        This is the subject field for the message.  This is usually a brief description or theme of the 
+        message body.
+    
 
 ----------------------
 
 ###clientlogs.json###
 
 **NOTE**: This is for debug purposes only, and will be removed in production code.  Calling eventlogs.json will produce a json object will logs of events within the system.  Here is an example response:
+
+
     [
         {
             "event_log_id": 1,
@@ -195,3 +258,5 @@ Field Descriptions:
         }
     ]
 
+
+-------------
