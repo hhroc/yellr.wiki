@@ -148,7 +148,7 @@ The getmessages.json route is a GET method, and requires a single paramter: clie
 An example response looks like:
 
 
-        {
+    {
         "messages": [
             {
                 "message_datetime": "2014-07-10 15:52:41.388892",
