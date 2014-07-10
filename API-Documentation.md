@@ -135,4 +135,64 @@ Field Descriptions:
         The supplied id's must be associated with valid mediaobject uploads, and should only come from the
         uploadmedia.json response json dictionary.
 
-        
+
+----------------------
+
+###clientlogs.json###
+
+**NOTE**: This is for debug purposes only, and will be removed in production code.  Calling eventlogs.json will produce a json object will logs of events within the system.  Here is an example response:
+
+    [
+        {
+            "client_log_id": 1,
+            "user_id": 1,
+            "event_type": "http_request",
+            "event_datetime": "2014-07-10 13:33:38.443229",
+            "details": {
+                "date_time": "2014-07-10 13:33:38",
+                "media_id": "11d48304-92f8-4379-b998-427cef429e1a",
+                "success": true,
+                "media_caption": "",
+                "new_user": true,
+                "file_name": "",
+                "media_text": "",
+                "url": "uploadmedia.json",
+                "client_id": "19ce6abd-d4c1-4d89-a87c-73a21bd56ab3",
+                "media_type": "text"
+            }
+        },
+        {
+            "client_log_id": 2,
+            "user_id": 1,
+            "event_type": "new_user_created",
+            "event_datetime": "2014-07-10 13:33:38.478867",
+            "details": {
+                "method": "uploadmedia.json",
+                "client_id": "19ce6abd-d4c1-4d89-a87c-73a21bd56ab3"
+            }
+        },
+        {
+            "client_log_id": 3,
+            "user_id": 1,
+            "event_type": "http_request",
+            "event_datetime": "2014-07-10 13:33:46.518934",
+            "details": {
+                "media_objects": [
+                    "11d48304-92f8-4379-b998-427cef429e1a"
+                ],
+                "pos_id": 1,
+                "success": true,
+                "new_user": false,
+                "assignmentid": "19ce6abd-d4c1-4d89-a87c-73a21bd56ab3",
+                "datetime": "2014-07-10 13:33:46",
+                "url": "publishpost.json",
+                "location": {
+                    "lat": 44,
+                    "lng": -77
+                },
+                "client_id": "19ce6abd-d4c1-4d89-a87c-73a21bd56ab3",
+                "language_code": "en"
+            }
+        }
+    ]
+
