@@ -290,6 +290,5 @@ Returns a list of all known posts within the system.  **Note:** this will eventu
                 "reported": false,
                 "organization": ""
             }
-        ],
-        "success": false
+        ]
     }
