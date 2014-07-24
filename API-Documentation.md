@@ -61,11 +61,25 @@ Response:
 
     Successful upload:
 
-        {"media_id": "4ebbb6c0-bd4c-43fc-8242-5aec49989f61", "success": true}
+        {
+            media_id: "0be05edf-3489-4037-bd00-d6af3baee8b9"
+            success: true
+            new_user: false
+            file_name: "b75aa8b5-5e0b-46ad-9344-f74da0d54fee.jpg"
+            media_text: ""
+            error_text: ""
+        }
 
     Unsuccessful upload:
 
-        { "success": false }
+        {
+            "success": false,
+            "error_text": "<some error text>"
+        }
+
+Once a successful response is issued, you can navigate to the media object:
+
+    http://<domain>/media/<file_name>
 
 ----------------------
 
