@@ -151,6 +151,56 @@ Field Descriptions:
 
 ----------------------
 
+###get_notifications.json###
+
+The get_notifications.json end-point only takes a single parameter in the HTTP GET, and that is client_id:
+
+    get_notifications.json?client_id=19ce6abd-d4c1-4d89-a87c-73a21bd56ab3
+
+Response example:
+
+    {
+        "notifications": [
+            {
+                "notification_id": 2,
+                "notification_type": "new_message",
+                "notification_datetime": "2014-07-30 17:22:49.724056",
+                "payload": {
+                    "organization": "Yellr"
+                }
+            }
+        ],
+        "success": true
+    }
+
+The resulting json dict will have an array of notifications called 'notifications'.  Note that this list will never be more than 25 items long.  It includes the 'notification_id' of the notification.  It is the clients responsibility to keep track of which notifications have, and have not been 'seen'.
+
+The 'notification_type' field can have the following values, paired with their respective payload values:
+
+    post_successful
+        payload = {
+            'post_id': 0, # the ID within the database of the post (probably not useful to client)
+            'title': '', # the title of the post that was sent (could be used for display purposes)
+        }
+
+    post_viewed
+        payload = {
+            'organization': '', # organization that viewed the post
+        }
+
+    new_message
+        payload = {
+            'organization': '', # organization the person who viewed the post belongs to
+        }
+
+    message_sent
+        payload = {
+            'message_subject': '' # the subject of the message that was sent
+        }
+
+
+----------------------
+
 ###get_messages.json###
 
 The get_messages.json route is a GET method, and requires a single parameter: client_id.  An example a request looks like:
