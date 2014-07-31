@@ -83,7 +83,7 @@ Once a successful response is issued, you can navigate to the media object:
 
 ----------------------
 
-###publishpost.json###
+###publish_post.json###
 
 HTTP Post:
 
