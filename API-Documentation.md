@@ -149,6 +149,38 @@ Field Descriptions:
         The supplied id's must be associated with valid mediaobject uploads, and should only come from the
         upload_media.json response json dictionary.
 
+
+----------------------
+
+###get_assignments.json###
+
+This will return all of the available assignments.  This is subject to change based on geo fencing.
+
+    {
+        "assignments": [
+            {
+                "question_text": "How do you feel about broccoli?",
+                "answer9": "",
+                "answer8": "",
+                "fence": "{}",
+                "expire_datetime": "2014-08-30 14:09:19.656411",
+                "answer4": "",
+                "answer7": "",
+                "answer6": "",
+                "answer1": "",
+                "answer0": "",
+                "answer3": "",
+                "answer2": "",
+                "answer5": "",
+                "question_type": "free_text",
+                "organization": "Yellr",
+                "publish_datetime": "2014-07-31 14:09:19.656403"
+            }
+        ],
+        "success": true
+    }
+
+
 ----------------------
 
 ###get_notifications.json###
