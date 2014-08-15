@@ -482,3 +482,16 @@ Example response:
         ],
         "success": true
     }
+
+There are two different errors that can come back:
+
+    {
+        "error_text": "Invalid auth token.",
+        "success": false
+    }
+
+    {
+        "error_text": "Missing 'token' field in request.",
+        "success": false
+    }
+    
