@@ -388,3 +388,34 @@ Returns a list of all known posts within the system.  **Note:** this will eventu
             }
         ]
     }
+
+
+##Admin APIs##
+
+###get_access_token.json###
+
+This gets an access token that needs to be passed around with all admin api calls.
+
+    /get_access_token.json?user_name=<user_name>&password=<password>
+
+Response:
+
+    {
+        "success": true,
+        "token": "34ff0a2f-b8e1-45be-ac00-97dadb04baad"
+    }
+
+Possible error messages include:
+
+    Bad credentials:
+    {
+        "success": false,
+        "error_text": "Invalid credentials"
+    }
+
+    Missing fields:
+    
+    {
+        "success": false,
+        "error_text": "Missing 'username' or 'password' within request"
+    }
