@@ -392,7 +392,7 @@ Returns a list of all known posts within the system.  **Note:** this will eventu
 
 ##Admin APIs##
 
-###get_access_token.json###
+###admin/get_access_token.json###
 
 This gets an access token that needs to be passed around with all admin api calls.
 
@@ -418,4 +418,67 @@ Possible error messages include:
     {
         "success": false,
         "error_text": "Missing 'username' or 'password' within request"
+    }
+
+###admin/get_posts.json###
+
+As an admin, you can get posts that are ordered in descending order (newest first).
+
+    admin/get_posts.json?start=<start_index>&count=<count>
+
+There are two optional fields:
+
+    start
+        Start allows you to set a starting index for the responses.  This is useful for paging.
+        Note: If start is not specified, then it defaults to 0.
+
+    count
+        Count allows you to set the number of responses to return.  This is useful for paging.
+        Note: If count is not specified, then it defaults to 50.
+
+
+Note: within the response there is the 'total_post_count' field.  This is the total number of
+      posts within the database.  This is useful for paging.
+
+Example response:
+
+        {
+        "total_post_count": 2,
+        "posts": [
+            {
+                "last_name": "",
+                "datetime": "2014-08-15 15:13:22.006679",
+                "reported": false,
+                "client_id": "1234567890",
+                "verified_user": false,
+                "lat": 42,
+                "lng": -77,
+                "media_objects": [
+                    {
+                        "file_name": "",
+                        "media_text": "This is some text for my post",
+                        "media_type": "text",
+                        "media_description": "Text.",
+                        "caption": ""
+                    }
+                ],
+                "first_name": "",
+                "title": "Test Post",
+                "organization": ""
+            },
+            {
+                "last_name": "",
+                "datetime": "2014-08-15 14:51:14.555236",
+                "reported": false,
+                "client_id": "1234567890",
+                "verified_user": false,
+                "lat": 42,
+                "lng": -77,
+                "media_objects": [],
+                "first_name": "",
+                "title": "Test Post",
+                "organization": ""
+            }
+        ],
+        "success": true
     }
