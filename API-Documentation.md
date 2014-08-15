@@ -520,10 +520,12 @@ There are two parts of an assignment: the assignment itself, and the questions t
         strings.  This is used for questions types such as multiple choice.  You are allowed
         up to ten options.  You do not need to specify all ten if they are not used.
 
-A valid response simply just returns a success:
+A valid response will include a success field, and a question_id field.  This ID is used with the 
+publish_assignment.json api to link questions to assignments.
 
     {
         "success": true
+        "question_id": 5
     }
 
 There are two different errors that can come back:
