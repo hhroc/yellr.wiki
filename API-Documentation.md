@@ -389,6 +389,43 @@ Returns a list of all known posts within the system.  **Note:** this will eventu
         ]
     }
 
+###create_response_message.json###
+
+This API is used to respond to a message sent by an admin/mod/sub.
+
+    create_response_message?client_id=<client_id>&subject=<subject>&text=<text>&parent_message_id=<parent_message_id>
+
+This call is an HTTP POST API.  The command takes the following fields:
+
+    client_id
+        The client id that must correspond to the user that the message was sent to.
+
+    subject
+        The free-form text that is the subject of the message (can be unique from the parent message)
+
+    text
+        The free-from text that is the body of the message.
+
+    parent_message_id
+        This is the message if of the parent message.  This is included in the response form 
+        get_messages.json.
+
+Valid responses:
+
+    {
+        "error_text": "One or more of the following fields is missing or invalid: client_id, parent_message_id, :subject, text.",
+        "success": false
+    }
+
+    {
+        "error_text": "Message already has posted response.",
+        "success": false
+    }
+
+    {
+        "message_id": 6,
+        "success": true
+    }
 
 ##Admin APIs##
 
@@ -568,4 +605,50 @@ Possible errors include:
     {
         "error_text": "One or more of the following fields is missing or invalid: life_time,questions (JSON list of question id's). ",
         "success": false
+    }
+
+###admin/create_message.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/create_message.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+This call is an HTTP POST API. The command takes the following fields:
+
+    to_client_id
+        This is the client if of the user that you are sending the message to.
+
+    subject
+        This is free-form text that is the subject of the message.
+
+    text
+        This is the free-form text contents of the message.
+
+    [optional]
+    parent_message_id
+        If this is the first message of a chain, then you do not need to include this (and you shouldn't).
+        If this is a response to a message that a client sent back to an admin/mod/sub, then 
+        this field needs to be included.
+
+Responses:
+
+    {
+        "error_text": "Invalid auth token.",
+        "success": false
+    }
+
+    {
+        "error_text": "One or more of the following fields is missing or invalid: to_client_id, subject, text.\n",
+        "success": false
+    }
+
+    This can happen if you are trying to respond to the message twice
+    {
+        "success": false
+    }
+
+    This will be returned on a valid posting.
+    {
+        "message_id": 3,
+        "success": true 
     }
