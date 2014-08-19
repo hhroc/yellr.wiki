@@ -652,3 +652,25 @@ Responses:
         "message_id": 3,
         "success": true 
     }
+
+###admin/get_languages.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/get_languages.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+A response looks like:
+
+    {
+        "languages": [
+            {
+                "code": "en",
+                "name": "English"
+            },
+            {
+                "code": "sp",
+                "name": "Spanish"
+            }
+        ],
+        "success": true
+    }
