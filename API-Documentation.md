@@ -154,7 +154,24 @@ Field Descriptions:
 
 ###get_assignments.json###
 
-This will return all of the available assignments.  This is subject to change based on geo fencing.
+This is a HTTP GET api.  This will return all of the available assignments.  This is subject to change based on geo fencing.
+
+    get_assignments.json?client_id=<client_id>&language_code=<language_code>&location=<location>
+
+The input fields are:
+
+    client_id
+        This is the unique GUID from the client
+
+    language_code
+        This is the two letter language code ('en', 'es', 'fr', etc.)
+
+    [ NOTE: THIS IS NOT YET IMPLEMENTED, AND IS NOT USED/NEEDED ]
+    location
+        This is a JSON dict of the current latitude/longitude of the client's mobile device.
+        Example: {"lat": 44.1, "lng": -77.3}
+
+A valid response looks like:
 
     {
         "assignments": [
