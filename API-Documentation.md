@@ -8,7 +8,7 @@ HTTP POST:
 
     <form action="/upload_media.json" method="post" accept-charset="utf-8" enctype="multipart/form-data">
 
-        <input id="client_id" name="client_id" type="text" value="<client_id>" />
+        <input id="client_id" name="clienFt_id" type="text" value="<client_id>" />
         <input id="media_type" name="media_type" type="text" value="<media_type>">
 
         <input id="media_file" name="media_file" type="file" value="<file_name>" /> <!-- optional -->
@@ -156,7 +156,7 @@ Field Descriptions:
 
 This is a HTTP GET api.  This will return all of the available assignments.  This is subject to change based on geo fencing.
 
-    get_assignments.json?client_id=<client_id>&language_code=<language_code>&location=<location>
+    get_assignments.json?client_id=<client_id>&language_code=<language_code>&lat=<lat>&lng=<lng>
 
 The input fields are:
 
@@ -166,10 +166,11 @@ The input fields are:
     language_code
         This is the two letter language code ('en', 'es', 'fr', etc.)
 
-    [ NOTE: THIS IS NOT YET IMPLEMENTED, AND IS NOT USED/NEEDED ]
-    location
-        This is a JSON dict of the current latitude/longitude of the client's mobile device.
-        Example: {"lat": 44.1, "lng": -77.3}
+    lat
+        This is the users current latitude in degrees
+
+    lng
+        This is the users current longitude in degrees
 
 A valid response looks like:
 
@@ -609,6 +610,32 @@ This call is an HTTP POST API. The command takes two fields:
     questions
         This is a JSON array of question ids that are associated with the assignment.
         note: see admin/create_question.json for more information on question ids.
+
+    top_left_lat
+         The top left latitude of the geo fence bounding box for the assignment in degrees.
+
+    top_left_lng
+         The top left longitude of the geo fence bounding box for the assignment in degrees.
+
+    bottom_right_lat
+        The bottom right latitude of the geo fence bounding box for the assignment in degrees.
+
+    bottom_right_lng
+        The bottom right longitude of the geo fence bounding box for the assignment in degrees.
+
+Note: set the bounding box to these values for 'the whole earth':
+
+    top_left_lat: 90
+    top_left_lng: -180
+    bottom_right_lat: -90
+    bottom_right_lng: 180
+
+Note: set the bounding box to these values for 'Monroe County, NY':
+
+    top_left_lat: 43.4
+    top_left_lng: -77.9
+    bottom_right_lat: 43.0
+    bottom_right_lng: -77.3
 
 A successful response looks like this:
 
