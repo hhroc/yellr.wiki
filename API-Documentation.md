@@ -177,22 +177,25 @@ A valid response looks like:
     {
         "assignments": [
             {
+                "bottom_right_lat": -77.3,
                 "question_text": "How do you feel about broccoli?",
                 "answer9": "",
                 "answer8": "",
-                "fence": "{}",
-                "expire_datetime": "2014-08-30 14:09:19.656411",
+                "expire_datetime": "2014-09-20 17:06:28.738967",
                 "answer4": "",
                 "answer7": "",
-                "answer6": "",
+                "top_left_lng": -77.9,
                 "answer1": "",
                 "answer0": "",
                 "answer3": "",
                 "answer2": "",
                 "answer5": "",
-                "question_type": "free_text",
+                "answer6": "",
+                "top_left_lat": 43.4,
+                "question_type": 1,
                 "organization": "Yellr",
-                "publish_datetime": "2014-07-31 14:09:19.656403"
+                "publish_datetime": "2014-08-21 17:06:28.738960",
+                "bottom_right_lng": -77.3
             }
         ],
         "success": true
