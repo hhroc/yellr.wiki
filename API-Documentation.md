@@ -703,6 +703,41 @@ Possible errors include:
         "success": false
     }
 
+###admin/update_assignment.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/create_message.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+This call is an HTTP POST API. The command takes two fields:
+
+    life_time
+        This is a non-zero integer that represents the number of hours the assignment should live for.
+
+    # [ NOT YET IMPLEMENTED ]
+    #questions
+    #    This is a JSON array of question ids that are associated with the assignment.
+    #    note: see admin/create_question.json for more information on question ids.
+
+    top_left_lat
+         The top left latitude of the geo fence bounding box for the assignment in degrees.
+
+    top_left_lng
+         The top left longitude of the geo fence bounding box for the assignment in degrees.
+
+    bottom_right_lat
+        The bottom right latitude of the geo fence bounding box for the assignment in degrees.
+
+    bottom_right_lng
+        The bottom right longitude of the geo fence bounding box for the assignment in degrees.
+
+A valid response looks like:
+
+    {
+        "assignment_id": 2,
+        "success": true
+    }
+
 ###admin/create_message.json###
 
 All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
