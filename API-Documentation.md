@@ -448,6 +448,55 @@ Valid responses:
         "success": true
     }
 
+###get_stories.json###
+
+This end point allows users to get the current stories that your location is showing.
+
+    get_stories.json?client_id=<client_id>&lat=<lat>&lng=<lng>&language_code=<language_code>
+
+There are four required fields:
+
+    client_id
+        the unique id for the user making the request
+
+    lat
+        The current latitude of the user in degrees.
+
+    lng
+        The current longitude of the user in degrees.
+
+    language_code
+        The language code of the stories you would like.
+        Note: if this is left blank, language will be ignored, and all languages will be returned.
+
+A valid response looks like this:
+
+    {
+        "total_story_count": 1,
+        "stories": [
+            {
+                "bottom_right_lat": 43,
+                "top_text": "",
+                "author_last_name": "SYSTEM USER",
+                "top_left_lng": -77.9,
+                "banner_media_file_name": "dea9d50a-d6ec-4f39-9d8e-3a4a5d21e618.jpg",
+                "author_first_name": "SYSTEM USER",
+                "title": "My Story!",
+                "bottom_right_lng": -77.3,
+                "story_unique_id": "194e2157-dd3c-4cba-bcc6-49a360c8fde0",
+                "tags": "first, story, fresh",
+                "author_organization": "Yellr",
+                "banner_media_id": "25b0910f-480e-4add-bd41-194b502c71a8",
+                "author_email": "",
+                "top_left_lat": 43.4,
+                "edited_datetime": "None",
+                "publish_datetime": "2014-08-22 16:03:37.450331",
+                "contents": "... the <b>story</b>!"
+            }
+        ],
+        "success": true
+    }
+
 ##Admin APIs##
 
 ###admin/get_access_token.json###
