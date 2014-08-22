@@ -761,3 +761,43 @@ A response looks like:
         "user_id": 3,
         "success": true
     }
+
+###admin/get_assignment_responses.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/get_assignment_responses.json?token=238236fa-0e1a-499c-8051-c46e2f416387&assignment_id=<assignment_id>
+
+This is returns all of the posts associated with an assignment.  It is a HTTP GET request, and takes the following fields:
+
+    assignment_id
+        This is the id within the database of the assignment.
+
+This is what a valid response looks like:
+
+    {
+        "post_count": 1,
+        "posts": [
+            {
+                "user_id": 2,
+                "language_name": "English",
+                "title": "My Post!",
+                "assignment_id": 1,
+                "file_name": "",
+                "reported": false,
+                "verified": true,
+                "media_text": "This is my post!",
+                "post_id": 1,
+                "caption": "",
+                "client_id": "c6e392d5-a1db-467d-8c33-e9f124f43b59",
+                "language_code": "en",
+                "lat": 43,
+                "media_id": "0eed9674-3c71-4377-a25c-b95383544c42",
+                "lng": -77.5,
+                "post_datetime": "2014-08-22 00:09:13.564627",
+                "media_type_name": "text",
+                "media_type_description": "Text."
+            }
+        ],
+        "success": true
+    }
