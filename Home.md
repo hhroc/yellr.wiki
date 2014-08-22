@@ -11,3 +11,5 @@
 [Database Design/Documentation](https://github.com/hhroc/yellr/wiki/database-design)
 
 [API Documentation](https://github.com/hhroc/yellr/wiki/API-Documentation)
+
+[Application Flows](https://github.com/hhroc/yellr/wiki/Application-Flows)
