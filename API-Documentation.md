@@ -773,31 +773,44 @@ This is returns all of the posts associated with an assignment.  It is a HTTP GE
     assignment_id
         This is the id within the database of the assignment.
 
-This is what a valid response looks like:
+Note: that the media_objects array will hold all of the media objects associated with the post.
 
-    {
+Note: the response is a dictionary of posts, not an array.  This was done to speed up response time, and reduce load on the web server so multiple loops did not have to run.  Here is the reference to how to iterate though the dictionary in javascript:
+
+http://stackoverflow.com/questions/558981/iterating-through-list-of-keys-for-associative-array-in-json
+
+Note: the keys will be the post id's within the database, and may not go in order (assume they will not), and thus should not be used as an index.
+
+This is what a valid response looks like.
+
+
+        {
         "post_count": 1,
-        "posts": [
-            {
-                "user_id": 2,
-                "language_name": "English",
-                "title": "My Post!",
-                "assignment_id": 1,
-                "file_name": "",
+        "posts": {
+            "1": {
                 "reported": false,
-                "verified": true,
-                "media_text": "This is my post!",
+                "verified_user": true,
                 "post_id": 1,
-                "caption": "",
-                "client_id": "c6e392d5-a1db-467d-8c33-e9f124f43b59",
+                "client_id": "ae6aff13-21d1-4fac-99c4-2bb7ef5992eb",
                 "language_code": "en",
                 "lat": 43,
-                "media_id": "0eed9674-3c71-4377-a25c-b95383544c42",
                 "lng": -77.5,
-                "post_datetime": "2014-08-22 00:09:13.564627",
-                "media_type_name": "text",
-                "media_type_description": "Text."
+                "post_datetime": "2014-08-22 13:32:35.000678",
+                "media_objects": [
+                    {
+                        "media_id": "d006f262-137f-4522-930d-e35fc0a37f91",
+                        "file_name": "",
+                        "media_text": "This is my post!",
+                        "caption": "",
+                        "media_type_description": "Text.",
+                        "media_type_name": "text"
+                    }
+                ],
+                "user_id": 2,
+                "title": "My Post!",
+                "assignment_id": 1,
+                "language_name": "English"
             }
-        ],
+        },
         "success": true
     }
