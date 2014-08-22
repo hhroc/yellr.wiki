@@ -713,6 +713,7 @@ This call is an HTTP POST API. The command takes two fields:
 
     life_time
         This is a non-zero integer that represents the number of hours the assignment should live for.
+        Note: this is the number of hours *from when the assignment was originally posted*.
 
     # [ NOT YET IMPLEMENTED ]
     #questions
