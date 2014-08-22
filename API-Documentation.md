@@ -766,12 +766,20 @@ A response looks like:
 
 All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
 
-    admin/get_assignment_responses.json?token=238236fa-0e1a-499c-8051-c46e2f416387&assignment_id=<assignment_id>
+    admin/get_assignment_responses.json?token=238236fa-0e1a-499c-8051-c46e2f416387&assignment_id=<assignment_id>&start=<start_post_index>&count=<post_count>
 
 This is returns all of the posts associated with an assignment.  It is a HTTP GET request, and takes the following fields:
 
     assignment_id
         This is the id within the database of the assignment.
+
+    [ OPTIONAL ]
+    start
+        This is the post index to start the response from.  This is useful for paging.
+
+    [ OPTIONAL ]
+    count
+        This can be used to limit the number of posts that are returned.  This is useful for paging.
 
 Note: that the media_objects array will hold all of the media objects associated with the post.
 
