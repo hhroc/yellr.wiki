@@ -192,7 +192,7 @@ A valid response looks like:
                 "expire_datetime": "2014-09-21 16:03:11.435792",
                 "answer6": "",
                 "top_left_lat": 43.4,
-                "question_type": 1,
+                "question_type_id": 1,
                 "organization": "Yellr",
                 "answer5": "",
                 "publish_datetime": "2014-08-22 16:03:11.435785",
