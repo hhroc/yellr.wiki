@@ -174,14 +174,14 @@ The input fields are:
 
 A valid response looks like:
 
-    {
+        {
         "assignments": [
             {
                 "bottom_right_lat": -77.3,
                 "question_text": "How do you feel about broccoli?",
                 "answer9": "",
                 "answer8": "",
-                "expire_datetime": "2014-09-20 17:06:28.738967",
+                "assignment_id": 1,
                 "answer4": "",
                 "answer7": "",
                 "top_left_lng": -77.9,
@@ -189,12 +189,13 @@ A valid response looks like:
                 "answer0": "",
                 "answer3": "",
                 "answer2": "",
-                "answer5": "",
+                "expire_datetime": "2014-09-21 16:03:11.435792",
                 "answer6": "",
                 "top_left_lat": 43.4,
                 "question_type": 1,
                 "organization": "Yellr",
-                "publish_datetime": "2014-08-21 17:06:28.738960",
+                "answer5": "",
+                "publish_datetime": "2014-08-22 16:03:11.435785",
                 "bottom_right_lng": -77.3
             }
         ],
