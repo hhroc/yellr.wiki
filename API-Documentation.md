@@ -532,7 +532,7 @@ Possible error messages include:
 
 As an admin, you can get posts that are ordered in descending order (newest first).
 
-    admin/get_posts.json?start=<start_index>&count=<count>
+    admin/get_posts.json?start=<start_index>&count=<count>&reported=<reported>
 
 There are two optional fields:
 
@@ -544,6 +544,10 @@ There are two optional fields:
         Count allows you to set the number of responses to return.  This is useful for paging.
         Note: If count is not specified, then it defaults to 50.
 
+    [ OPTIONAL ]
+    reported
+        This is a boolean value (0 or 1) that, when set to 1, will include all reported posts.  A 
+        post is set to reported via the admin/report_post.json end point.
 
 Note: within the response there is the 'total_post_count' field.  This is the total number of
       posts within the database.  This is useful for paging.
@@ -603,7 +607,6 @@ There are two different errors that can come back:
         "success": false
     }
     
-
 ###admin/create_question.json###
 
 All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
@@ -902,7 +905,7 @@ http://stackoverflow.com/questions/558981/iterating-through-list-of-keys-for-ass
 
 Note: the keys will be the post id's within the database, and may not go in order (assume they will not), and thus should not be used as an index.
 
-This is what a valid response looks like.
+This is what a valid response looks like:
 
 
         {
@@ -998,4 +1001,148 @@ A valid response looks like:
         "success": true
     }
 
-Note: you the story_unique_id will be used for recording the number of views a story gets.
+Note: The story_unique_id will be used for recording the number of views a story gets.
+
+###admin/create_collection.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/create_collection.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+This is a HTTP POST end point, and includes the following fields:
+
+    name
+        The name of the collection.
+
+    description
+        A brief description of the collection.
+
+    tags
+        This is a comma separated list of tags that describe, or are pertinent to the story.
+
+A valid response looks like this:
+
+    {
+        "collection_id": 3,
+        "success": true
+    }
+
+###admin/disable_collection.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/disable_collection.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+This is a HTTP POST end point, and includes the following fields:
+
+    collection_id
+        This is the ID of the collection that will be disabled.
+
+A valid response looks like this:
+
+    {
+        "disabled": true,
+        "collection_id": 1,
+        "success": true
+    }
+
+###admin/add_post_to_collection.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/add_post_to_collection.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+This is a HTTP POST end point, and includes the following fields:
+
+    collection_id
+        This is the ID of the collection that the post should be added to.
+
+    post_id
+        This is the ID of the post being added to the collection.
+
+Note: posts may exist within multiple collections.
+
+A valid response looks like this:
+
+    {
+        "post_id": 1,
+        "success": true,
+        "collection_id": 1
+    }
+
+###admin/remove_post_from_collection.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/remote_post_from_collection.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+This is a HTTP POST end point, and includes the following fields:
+
+    collection_id
+        The ID of the collection that the post defined in the post_id field exists.
+
+    post_id
+        The ID of the post that should be removed from the collection defined by the
+        collection_id field.
+
+A valid response looks like this:
+
+    {
+        "post_id": 1,
+        "success": true,
+        "collection_id": 1
+    }
+
+###admin/get_collection_posts.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/get_collection_posts.json?token=238236fa-0e1a-499c-8051-c46e2f416387&collection_id=<collection_id>
+
+This is a HTTP GET end point, and includes the following fields:
+
+    collection_id
+        This is the ID of the collection that all returned posts belong to.
+
+Note: that the media_objects array will hold all of the media objects associated with the post.
+
+Note: the response is a dictionary of posts, not an array.  This was done to speed up response time, and reduce load on the web server so multiple loops did not have to run.  Here is the reference to how to iterate though the dictionary in javascript:
+
+http://stackoverflow.com/questions/558981/iterating-through-list-of-keys-for-associative-array-in-json
+
+Note: the keys will be the post id's within the database, and may not go in order (assume they will not), and thus should not be used as an index.
+
+A valid response looks like this:
+
+    {
+        "post_count": 1,
+        "collection_id": 1,
+        "posts": {
+            "1": {
+                "reported": false,
+                "verified_user": true,
+                "post_id": 1,
+                "client_id": "652f9a1a-2ff9-4dfa-814b-e6aea89c71d9",
+                "language_code": "en",
+                "lat": 43.1,
+                "lng": 77.5,
+                "post_datetime": "2014-08-26 15:10:41.814522",
+                "media_objects": [
+                    {
+                        "media_id": "8ffe03f4-b30c-4b7e-a759-eeefaaa43ccf",
+                        "file_name": "",
+                        "media_text": "This is my post!!!",
+                        "caption": "",
+                        "media_type_description": "Text.",
+                        "media_type_name": "text"
+                    }
+                ],
+                "user_id": 2,
+                "title": "MAH POST",
+                "assignment_id": 0,
+                "language_name": "English"
+            }
+        },
+        "success": true,
+        "collection_name": "My First Collection"
+    }
