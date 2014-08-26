@@ -622,6 +622,11 @@ There are two parts of an assignment: the assignment itself, and the questions t
         This is the text of the question, in whatever language is defined by the 
         language_code field
 
+    description
+        This is a field that allows additional information to be presented about the question.
+        This is a nice way to keep the question brief and concise, while still giving enough information
+        within this field for the user to understand why the asking person wanted to know.
+
     question_type
         This is the type of question: free text, multiple choice, ect.
         Examples: 'free_text', 'multiple_choice'
