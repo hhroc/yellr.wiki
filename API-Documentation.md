@@ -91,6 +91,7 @@ HTTP Post:
 
         <input id="client_id" name="client_id" type="text" value="{0}">
         <input id="assignment_id" name="assignment_id" type="text" value="{0}">
+        <input id="title" name="title" type="text" value="{0}">
         <input id="language_code" name="language_code" type="text" value="en">
         <input id="location" name="location" type="text" value="{'lat': 44, 'lng': -77}">
         <input id="media_objects" name="media_objects" type="text" value="{'<uuid>','<uuid>', etc.}">
@@ -123,6 +124,9 @@ Field Descriptions:
 
         Note: If responding to an assignment, the response post should have the same language code as the
         question being asked.
+
+    title
+        The title of the post.
 
     location:
 
