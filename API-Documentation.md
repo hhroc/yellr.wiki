@@ -263,12 +263,9 @@ The 'notification_type' field can have the following values, paired with their r
 
 The get_messages.json route is a GET method, and requires a single parameter: client_id.  An example a request looks like:
 
-
     /get_messages.json?client_id=e7a784c4-bda4-4ccd-9c86-01e9facb47f5
 
-
 An example response looks like:
-
 
     {
         "messages": [
@@ -280,6 +277,7 @@ An example response looks like:
                 "from_user_id": null,
                 "to_user_id": 1,
                 "subject": "Welcome to Yellr!"
+                "message_id": 2,
             }
         ],
         "success": true
