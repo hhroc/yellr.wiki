@@ -1176,7 +1176,7 @@ Here is what a valid response looks like:
         "success": true
     }
 
-###get_my_messages.json###
+###admin/get_my_messages.json###
 
 All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
 
