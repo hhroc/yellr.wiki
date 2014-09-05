@@ -1200,3 +1200,42 @@ An example response looks like:
         ],
         "success": true
     }
+
+
+
+###adming/get_my_assignments.json###
+
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/get_my_assignments.json?token=238236fa-0e1a-499c-8051-c46e2f416387
+
+A valid response looks like:
+
+        {
+        "assignments": [
+            {
+                "bottom_right_lat": -77.3,
+                "question_text": "How do you feel about broccoli?",
+                "answer9": "",
+                "answer8": "",
+                "assignment_id": 1,
+                "answer4": "",
+                "answer7": "",
+                "top_left_lng": -77.9,
+                "answer1": "",
+                "answer0": "",
+                "answer3": "",
+                "answer2": "",
+                "expire_datetime": "2014-09-21 16:03:11.435792",
+                "description": "Tell me how you really feel about broccoli.  Be as detailed as you want!",
+                "answer6": "",
+                "top_left_lat": 43.4,
+                "question_type_id": 1,
+                "organization": "Yellr",
+                "answer5": "",
+                "publish_datetime": "2014-08-22 16:03:11.435785",
+                "bottom_right_lng": -77.3
+            }
+        ],
+        "success": true
+    }
