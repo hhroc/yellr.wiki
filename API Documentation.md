@@ -194,6 +194,7 @@ A valid response looks like:
                 "answer3": "",
                 "answer2": "",
                 "expire_datetime": "2014-09-21 16:03:11.435792",
+                "description": "Tell me how you really feel about broccoli.  Be as detailed as you want!",
                 "answer6": "",
                 "top_left_lat": 43.4,
                 "question_type_id": 1,
