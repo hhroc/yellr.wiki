@@ -1,7 +1,6 @@
 ##API Documentation v0.1##
 
 ----------------------
-
 ###upload_media.json###
 
 HTTP POST:
@@ -316,6 +315,52 @@ Field Descriptions:
 
         This is the subject field for the message.  This is usually a brief description or theme of the 
         message body.
+
+###get_profile.json###
+
+Returns information about the user.
+
+HTTP GET
+
+    /get_profile.json?client_id=e7a784c4-bda4-4ccd-9c86-01e9facb47f5
+
+Valid response looks like:
+
+    {
+        "first_name": "",
+        "last_name": "",
+        "verified": false,
+        "success": true,
+        "post_count": 1,
+        "posts": {
+            "1": {
+                "reported": false,
+                "verified_user": true,
+                "post_id": 1,
+                "client_id": "dbab0fc0-0771-47c2-b252-ccb3e7dcb4d9",
+                "language_code": "en",
+                "lat": 43.1,
+                "lng": -77.5,
+                "post_datetime": "2014-09-08 22:26:15.833802",
+                "media_objects": [
+                    {
+                        "media_id": "2791ebcc-42ca-40e8-b012-bb1d46571ce8",
+                        "file_name": "b97b91cc-0a3e-4ae9-98e1-d440f7cc07b4.jpg",
+                        "media_text": "",
+                        "caption": "",
+                        "media_type_description": "An Image.",
+                        "media_type_name": "image"
+                    }
+                ],
+                "user_id": 7,
+                "title": "My post!",
+                "assignment_id": 6,
+                "language_name": "English"
+            }
+        },
+        "organization": "",
+        "email": ""
+    }
     
 
 ----------------------
