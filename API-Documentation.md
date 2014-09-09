@@ -512,8 +512,11 @@ This gets an access token that needs to be passed around with all admin api call
 Response:
 
     {
-        "success": true,
-        "token": "34ff0a2f-b8e1-45be-ac00-97dadb04baad"
+        "organization": "Yellr",
+        "token": "c25b7689-8d00-41b6-ad48-dd93d7dcca6f",
+        "last_name": "Duffy",
+        "first_name": "Timothy",
+        "success": true
     }
 
 Possible error messages include:
