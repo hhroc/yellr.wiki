@@ -1264,4 +1264,57 @@ A response looks like:
         "success": true
     }
 
+###admin/register_post_view.json###
 
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
+
+    admin/register_post_view.json?token=238236fa-0e1a-499c-8051-c46e2f416387&client_id=<client_id>
+
+This command registers that a post has been viewed by a admin/mod/sub.  It is a HTTP GET request.
+
+The fields required are:
+
+    client_id
+        The unique client ID that you want to get the posts for.
+
+    [ OPTIONAL ]
+    start
+        This is the post index to start the response from.  This is useful for paging.
+
+    [ OPTIONAL ]
+    count
+        This can be used to limit the number of posts that are returned.  This is useful for paging.
+
+A valid response looks like:
+
+    {
+        "post_count": 1,
+        "posts": {
+            "1": {
+                "reported": false,
+                "verified_user": true,
+                "post_id": 1,
+                "client_id": "dbab0fc0-0771-47c2-b252-ccb3e7dcb4d9",
+                "language_code": "en",
+                "lat": 43.1,
+                "lng": -77.5,
+                "post_datetime": "2014-09-08 22:26:15.833802",
+                "media_objects": [
+                    {
+                        "media_id": "2791ebcc-42ca-40e8-b012-bb1d46571ce8",
+                        "file_name": "b97b91cc-0a3e-4ae9-98e1-d440f7cc07b4.jpg",
+                        "media_text": "",
+                        "caption": "",
+                        "media_type_description": "An Image.",
+                        "media_type_name": "image"
+                    }
+                ],
+                "user_id": 7,
+                "title": "My post!",
+                "assignment_id": 6,
+                "language_name": "English"
+            }
+        },
+        "client_id": "dbab0fc0-0771-47c2-b252-ccb3e7dcb4d9",
+        "success": true
+    }
