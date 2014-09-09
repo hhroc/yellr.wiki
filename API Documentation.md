@@ -964,7 +964,7 @@ This is a HTTP POST end point that takes the following fields:
     top_text
         Place where credit, updates, and/or corrections can be placed.
 
-    media_id
+    banner_media_id
         The media_id of the banner image to be displayed at the top of the story.
 
     contents
