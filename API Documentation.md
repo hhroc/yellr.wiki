@@ -1214,33 +1214,34 @@ All admin api's require a token to be passed in.  See [get_access_token.json](ht
 
 A valid response looks like:
 
-        {
-        "assignments": [
-            {
-                "bottom_right_lat": -77.3,
-                "question_text": "How do you feel about broccoli?",
-                "answer9": "",
-                "answer8": "",
-                "assignment_id": 1,
-                "answer4": "",
-                "answer7": "",
+    {
+        "assignments": {
+            "1": {
+                "bottom_right_lat": 43,
+                "expire_datetime": "2014-09-10 04:20:51.034039",
                 "top_left_lng": -77.9,
-                "answer1": "",
-                "answer0": "",
-                "answer3": "",
-                "answer2": "",
-                "expire_datetime": "2014-09-21 16:03:11.435792",
-                "description": "Tell me how you really feel about broccoli.  Be as detailed as you want!",
-                "answer6": "",
                 "top_left_lat": 43.4,
-                "question_type_id": 1,
-                "organization": "Yellr",
-                "answer5": "",
-                "publish_datetime": "2014-08-22 16:03:11.435785",
+                "questions": [
+                    {
+                        "answer9": "",
+                        "answer8": "",
+                        "answer5": "",
+                        "answer4": "",
+                        "answer7": "",
+                        "answer6": "",
+                        "answer1": "No",
+                        "answer0": "Yes",
+                        "answer3": "",
+                        "answer2": "Please leave me alone",
+                        "question_type_id": 2,
+                        "question_text": "Can you hear me now?"
+                    }
+                ],
+                "assignment_id": 1,
+                "publish_datetime": "2014-09-08 22:20:51.034033",
                 "bottom_right_lng": -77.3
             }
-        ],
-        "success": true
+        }
     }
 
 ###admin/register_post_view.json###
