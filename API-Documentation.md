@@ -581,16 +581,18 @@ Possible error messages include:
 
 ###admin/get_posts.json###
 
-As an admin, you can get posts that are ordered in descending order (newest first).
+All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
 
-    admin/get_posts.json?start=<start_index>&count=<count>&reported=<reported>
+    admin/get_posts.json?token=238236fa-0e1a-499c-8051-c46e2f416387&start=<start_index>&count=<count>&reported=<reported>
 
-There are two optional fields:
+There are thre optional fields:
 
+    [ OPTIONAL ]
     start
         Start allows you to set a starting index for the responses.  This is useful for paging.
         Note: If start is not specified, then it defaults to 0.
 
+    [ OPTIONAL ]
     count
         Count allows you to set the number of responses to return.  This is useful for paging.
         Note: If count is not specified, then it defaults to 50.
