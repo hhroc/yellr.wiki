@@ -606,45 +606,35 @@ Note: within the response there is the 'total_post_count' field.  This is the to
 Example response:
 
         {
-        "total_post_count": 2,
-        "posts": [
-            {
-                "last_name": "",
-                "datetime": "2014-08-15 15:13:22.006679",
-                "reported": false,
-                "client_id": "1234567890",
-                "verified_user": false,
-                "lat": 42,
-                "lng": -77,
-                "media_objects": [
-                    {
-                        "file_name": "",
-                        "media_text": "This is some text for my post",
-                        "media_type": "text",
-                        "media_description": "Text.",
-                        "caption": ""
-                    }
-                ],
-                "first_name": "",
-                "title": "Test Post",
-                "organization": ""
-            },
-            {
-                "last_name": "",
-                "datetime": "2014-08-15 14:51:14.555236",
-                "reported": false,
-                "client_id": "1234567890",
-                "verified_user": false,
-                "lat": 42,
-                "lng": -77,
-                "media_objects": [],
-                "first_name": "",
-                "title": "Test Post",
-                "organization": ""
-            }
-        ],
-        "success": true
-    }
+    "post_count": 1,
+    "posts": {
+        "1": {
+            "reported": false,
+            "verified_user": true,
+            "post_id": 1,
+            "client_id": "ae6aff13-21d1-4fac-99c4-2bb7ef5992eb",
+            "language_code": "en",
+            "lat": 43,
+            "lng": -77.5,
+            "post_datetime": "2014-08-22 13:32:35.000678",
+            "media_objects": [
+                {
+                    "media_id": "d006f262-137f-4522-930d-e35fc0a37f91",
+                    "file_name": "",
+                    "media_text": "This is my post!",
+                    "caption": "",
+                    "media_type_description": "Text.",
+                    "media_type_name": "text"
+                }
+            ],
+            "user_id": 2,
+            "title": "My Post!",
+            "assignment_id": 1,
+            "language_name": "English"
+        }
+    },
+    "success": true
+}
 
 There are two different errors that can come back:
 
