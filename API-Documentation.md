@@ -1,6 +1,19 @@
 ##API Documentation v0.1##
 
 ----------------------
+###server_info.json###
+
+Returns information about the version of the server, and the required version of the client software.
+
+A response looks like this:
+
+    {
+        "server_version": "0.0.1",
+        "success": true,
+        "required_client_version": "0.0.1"
+    }
+
+----------------------
 ###upload_media.json###
 
 HTTP POST:
