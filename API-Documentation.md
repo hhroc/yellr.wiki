@@ -213,7 +213,8 @@ A valid response looks like:
                 "organization": "Yellr",
                 "answer5": "",
                 "publish_datetime": "2014-08-22 16:03:11.435785",
-                "bottom_right_lng": -77.3
+                "bottom_right_lng": -77.3,
+                "post_count": 14
             }
         ],
         "success": true
