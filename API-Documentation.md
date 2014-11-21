@@ -1257,7 +1257,7 @@ An example response looks like:
 
 
 
-###adming/get_my_assignments.json###
+###admin/get_my_assignments.json###
 
 All admin api's require a token to be passed in.  See [get_access_token.json](https://github.com/hhroc/yellr/wiki/API-Documentation#adminget_access_tokenjson) for more information.
 
