@@ -13,3 +13,5 @@
 [API Documentation](https://github.com/hhroc/yellr/wiki/API-Documentation)
 
 [Application Flows](https://github.com/hhroc/yellr/wiki/Application-Flows)
+
+[User Stories and Application Flows](https://github.com/hhroc/yellr/wiki/User-Stories-and-Application-Flows)
