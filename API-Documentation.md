@@ -105,7 +105,8 @@ HTTP Post:
         <input id="assignment_id" name="assignment_id" type="text" value="{0}">
         <input id="title" name="title" type="text" value="{0}">
         <input id="language_code" name="language_code" type="text" value="en">
-        <input id="location" name="location" type="text" value="{'lat': 44, 'lng': -77}">
+        <input id="lat" name="location" type="text" value="44">
+        <input id="lng" name="location" type="text" value="-77">
         <input id="media_objects" name="media_objects" type="text" value="{'<uuid>','<uuid>', etc.}">
 
         <input type="submit" value="submit" />
@@ -140,21 +141,15 @@ Field Descriptions:
     title
         The title of the post.
 
-    location:
+    lat:
+        This is the latitude of the user. 43.1656 is an example.
 
-        This is of type text, and is a json object that holds the latitude and longitude of the user making
-        the post.  The json dictionary has the flowing keys:
-
-            {
-                "lat": 43.1656,
-                "lng": -77.6114
-            }
-
-        Both keys must be present, and be valid latitude/longitude values.
+    lng
+        This is the longitude of the user.  -77.6114 is an example.
 
     media_objects:
 
-        This is of type text, and is a json object that holds an array of mediaobject id's.  The json array
+        This is of type text, and is a json object that holds an array of media_id's.  The json array
         looks like this:
 
             [
