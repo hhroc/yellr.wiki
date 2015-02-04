@@ -160,6 +160,13 @@ Field Descriptions:
         The supplied id's must be associated with valid mediaobject uploads, and should only come from the
         upload_media.json response json dictionary.
 
+A valid response looks like:
+
+    {
+        "new_user": false,
+        "post_id": 1,
+        "success": true
+    }
 
 ----------------------
 
